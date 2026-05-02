@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Laser Web Generator PRO</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.dom.min.js"></script>
+  <script src="https://docs.opencv.org/4.8.0/opencv.js" async></script>
+  <style>
+    body { background: #151515; color: #eee; font-family: sans-serif; margin: 0; padding: 10px; padding-bottom: 80px; overscroll-behavior-y: contain; }
+    #canvas-container { width: 100%; display: flex; justify-content: center; margin-bottom: 15px; }
+    canvas { border: 1px solid #333; border-radius: 4px; max-width: 100%; height: auto !important; touch-action: pan-y; }
+    .ui-container { display: grid; grid-template-columns: 1fr; gap: 10px; max-width: 1000px; margin: 0 auto; }
+    @media (min-width: 800px) { .ui-container { grid-template-columns: 1fr 1fr; } }
+    .ui-group { background: #222; padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 8px; border: 1px solid #333; }
+    button { padding: 15px; cursor: pointer; background: #0066cc; color: white; border: none; border-radius: 5px; font-weight: bold; }
+    .rec-active { background: #cc0000 !important; }
+    label { font-size: 12px; display: flex; justify-content: space-between; align-items: center; padding: 8px 0; touch-action: pan-y; font-weight: bold; }
+    input[type="range"] { width: 100%; height: 40px; touch-action: pan-x; }
+    #stats { color: #00ff00; text-align: center; font-weight: bold; font-size: 14px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div id="status" style="text-align:center; padding:20px;">Wczytywanie OpenCV...</div>
+  <div id="canvas-container"></div>
+  <div class="ui-container" id="ui" style="display: none;">
+    <div class="ui-group">
+      <label>WIDEO: <input type="file" id="videoUpload" accept="video/*"></label>
+      <div style="display: flex; gap: 5px;">
+        <button id="btnPause" style="flex: 1.5;">PAUZA / PLAY</button>
+        <button id="btnPrev" style="flex: 1;">-1 KL</button>
+        <button id="btnNext" style="flex: 1;">+1 KL</button>
+      </div>
+    </div>
+    <div class="ui-group">
+      <label>PROGOWANIE: <span id="valProg">100</span></label>
+      <input type="range" id="slProg" min="0" max="255" value="100">
+      <label>SKIP KLATEK: <span id="valSkip">1</span></label>
+      <input type="range" id="slSkip" min="1" max="10" value="1">
+    </div>
+    <div class="ui-group">
+      <label>GŁADKOŚĆ: <span id="valSmooth">2.0</span></label>
+      <input type="range" id="slSmooth" min="0.5" max="10.0" step="0.5" value="2.0">
+      <label>MIN. WIELKOŚĆ: <span id="valMinArea">200</span></label>
+      <input type="range" id="slMinArea" min="50" max="2000" value="200">
+    </div>
+    <div class="ui-group">
+      <div style="display: flex; gap: 10px; margin-bottom: 5px;">
+        <label><input type="checkbox" id="cbInvert"> Inwersja</label>
+        <label><input type="checkbox" id="cbPoints" checked> Kropki</label>
+        <label><input type="checkbox" id="cbBlank" checked> Lot</label>
+      </div>
+      <div style="display: flex; gap: 5px;">
+        <button id="btnRec" style="flex: 1;">NAGRYWAJ</button>
+        <button id="btnReset" style="flex: 1; background: #444;">RESET BUFORA</button>
+      </div>
+      <button id="btnSave" style="background: #208040; margin-top: 5px;">POBIERZ .ILD</button>
+      <div id="stats">Zapisane klatki: 0</div>
+    </div>
+  </div>
+  <script src="ilda.js"></script>
+  <script src="sketch.js?v=17"></script>
+</body>
+</html>
